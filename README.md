@@ -80,3 +80,13 @@ curl -X POST http://localhost:3000/api/read \
 
 Next.js 16 · `@x402/next` + `@x402/evm` (x402 v2) · Mozilla Readability ·
 jsdom · Turndown
+
+## Also on PayAPI Market
+
+Also on [PayAPI Market](https://payapi.market/api/webreader) — WebReader. Free to list, PayAPI takes 0% of each job.
+
+[![Listed on PayAPI Market](https://payapi.market/badge/webreader.svg)](https://payapi.market/api/webreader)
+
+Also on [PayAPI Market](https://payapi.market/api/deal-verdict) — Deal Verdict. Free to list, PayAPI takes 0% of each job.
+
+[![Listed on PayAPI Market](https://payapi.market/badge/deal-verdict.svg)](https://payapi.market/api/deal-verdict)
