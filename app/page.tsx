@@ -18,6 +18,25 @@ export default function Home() {
         Any web page in. Clean, AI-readable Markdown out.
       </p>
 
+      <p style={{ margin: "0 0 32px", display: "flex", gap: 8 }}>
+        <a href="https://x402-list.com/services/webreader?utm_source=badge&utm_medium=referral&utm_campaign=embed">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://x402-list.com/badge/webreader.svg"
+            alt="WebReader listed on x402-list"
+            height="28"
+          />
+        </a>
+        <a href="https://x402-list.com/services/webreader?utm_source=badge&utm_medium=referral&utm_campaign=embed">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://x402-list.com/badge/webreader.svg?data=uptime"
+            alt="WebReader uptime on x402-list"
+            height="28"
+          />
+        </a>
+      </p>
+
       <p>
         WebReader is a pay-per-call service for AI agents. Agents can&apos;t
         read most web pages — they&apos;re buried in ads, popups, and layout

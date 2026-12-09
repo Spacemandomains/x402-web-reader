@@ -1,5 +1,7 @@
 # WebReader — pay-per-call page reading for AI agents
 
+[![WebReader on x402-list](https://x402-list.com/badge/webreader.svg)](https://x402-list.com/services/webreader?utm_source=badge&utm_medium=referral&utm_campaign=embed) [![WebReader uptime on x402-list](https://x402-list.com/badge/webreader.svg?data=uptime)](https://x402-list.com/services/webreader?utm_source=badge&utm_medium=referral&utm_campaign=embed)
+
 Send any URL, get the page's main content back as clean, AI-readable
 Markdown. Agents pay **$0.02 per read** in USDC on Base via the
 [x402 protocol](https://x402.org) — no API key, no account, no subscription.
