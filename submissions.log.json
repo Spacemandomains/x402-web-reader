@@ -1,0 +1,82 @@
+{
+  "agent402": {
+    "status": "listed",
+    "detail": "{\"displayName\":\"x402-web-reader.vercel.app\",\"toolCount\":4,\"toolsTotal\":4,\"toolsCapped\":false,\"networks\":[\"eip155:8453\"],\"routable\":true,\"health\":1}",
+    "at": "2026-11-25T05:41:45.239Z"
+  },
+  "x402dash:/api/read": {
+    "status": "submitted",
+    "detail": "x402-web-reader.vercel.app/api/read",
+    "at": "2026-11-24T10:08:37.974Z"
+  },
+  "x402dash:/api/read-lite": {
+    "status": "submitted",
+    "detail": "x402-web-reader.vercel.app/api/read-lite",
+    "at": "2026-11-24T10:08:38.851Z"
+  },
+  "x402dash:/api/research": {
+    "status": "submitted",
+    "detail": "x402-web-reader.vercel.app/api/research",
+    "at": "2026-11-24T10:08:39.011Z"
+  },
+  "402index:/api/read": {
+    "status": "submitted",
+    "detail": "fdb111dd-b619-4d3e-8e13-db9a3c88eabe",
+    "at": "2026-11-24T10:08:41.637Z"
+  },
+  "402index:/api/read-lite": {
+    "status": "submitted",
+    "detail": "df20125b-bec9-4e19-bca9-3960c6eb553a",
+    "at": "2026-11-24T10:08:44.719Z"
+  },
+  "402index:/api/research": {
+    "status": "submitted",
+    "detail": "6a02b2d4-6472-44ec-89b9-22c2c541b26a",
+    "at": "2026-11-24T10:08:47.077Z"
+  },
+  "agent-tools:/api/read-lite": {
+    "status": "listed",
+    "detail": "submission 3250",
+    "at": "2026-11-24T10:08:49.127Z"
+  },
+  "x402-trust:/api/read": {
+    "status": "submitted",
+    "detail": "queued",
+    "at": "2026-11-24T10:08:50.957Z"
+  },
+  "x402-trust:/api/read-lite": {
+    "status": "submitted",
+    "detail": "queued",
+    "at": "2026-11-24T10:08:51.519Z"
+  },
+  "x402-trust:/api/research": {
+    "status": "submitted",
+    "detail": "queued",
+    "at": "2026-11-24T10:08:51.781Z"
+  },
+  "402index:/api/deal-verdict": {
+    "status": "submitted",
+    "detail": "662f78de-be7f-4b14-959a-de79bb8de0d4",
+    "at": "2026-11-25T05:40:49.481Z"
+  },
+  "agent-tools:/api/deal-verdict": {
+    "status": "listed",
+    "detail": "submission 3264",
+    "at": "2026-11-25T05:40:56.451Z"
+  },
+  "agent-tools:/api/research": {
+    "status": "listed",
+    "detail": "submission 3265",
+    "at": "2026-11-25T05:40:58.703Z"
+  },
+  "x402-trust:/api/deal-verdict": {
+    "status": "submitted",
+    "detail": "queued",
+    "at": "2026-11-25T05:41:00.092Z"
+  },
+  "x402dash:/api/deal-verdict": {
+    "status": "submitted",
+    "detail": "x402-web-reader.vercel.app/api/deal-verdict",
+    "at": "2026-11-25T05:45:00Z"
+  }
+}

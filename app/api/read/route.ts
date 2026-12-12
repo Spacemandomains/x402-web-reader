@@ -1,3 +1,4 @@
+import { logPayment } from "@/lib/payment-log";
 import { NextRequest, NextResponse } from "next/server";
 import { withX402, x402ResourceServer } from "@x402/next";
 import { HTTPFacilitatorClient } from "@x402/core/server";
@@ -57,6 +58,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
 
   try {
     const page = await extractPage(url);
+    logPayment(request, "webreader/read", 0.02);
     return NextResponse.json(page);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Extraction failed";

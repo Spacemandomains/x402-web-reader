@@ -1,3 +1,4 @@
+import { logPayment } from "@/lib/payment-log";
 import { NextRequest, NextResponse } from "next/server";
 import { withX402, x402ResourceServer } from "@x402/next";
 import { HTTPFacilitatorClient } from "@x402/core/server";
@@ -60,6 +61,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
 
   try {
     const result = await runResearch(question.trim());
+    logPayment(request, "webreader/research", 0.5);
     return NextResponse.json(result);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Research failed";
