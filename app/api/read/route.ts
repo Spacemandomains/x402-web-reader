@@ -58,7 +58,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
 
   try {
     const page = await extractPage(url);
-    logPayment(request, "webreader/read", 0.02);
+    await logPayment(request, "webreader/read", 0.02);
     return NextResponse.json(page);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Extraction failed";

@@ -61,7 +61,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
 
   try {
     const result = await runResearch(question.trim());
-    logPayment(request, "webreader/research", 0.5);
+    await logPayment(request, "webreader/research", 0.5);
     return NextResponse.json(result);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Research failed";

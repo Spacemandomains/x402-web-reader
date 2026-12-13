@@ -108,7 +108,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
       price: b.price,
       compareAtPrice,
     });
-    logPayment(request, "webreader/deal-verdict", 0.01);
+    await logPayment(request, "webreader/deal-verdict", 0.01);
     return NextResponse.json(result);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Deal check failed";
