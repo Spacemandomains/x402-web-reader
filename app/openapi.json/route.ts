@@ -9,7 +9,7 @@ function usd(priceEnv: string | undefined, fallback: string): string {
 }
 
 const readPrice = usd(process.env.PRICE, "$0.02");
-const readLitePrice = usd(process.env.READ_LITE_PRICE, "$0.005");
+const readLitePrice = usd(process.env.READ_LITE_PRICE, "$0.002");
 const dealVerdictPrice = usd(process.env.DEAL_VERDICT_PRICE, "$0.01");
 const researchPrice = usd(process.env.RESEARCH_PRICE, "$0.50");
 
@@ -30,7 +30,7 @@ export async function GET() {
       title: "WebReader",
       version: "1.0.0",
       description:
-        "Pay-per-call web reading, deal checks, and research for AI agents. POST a URL and get the page back as clean Markdown ($0.02, or $0.005 via the lite tier for high-volume loops), POST a product and the price you found and get a deal verdict ($0.01), or POST a question and get a finished, sourced research briefing ($0.50). Paid in USDC on Base via the x402 protocol — no API key, no account.",
+        "Pay-per-call web reading, deal checks, and research for AI agents. POST a URL and get the page back as clean Markdown ($0.02, or $0.002 via the lite tier for high-volume loops), POST a product and the price you found and get a deal verdict ($0.01), or POST a question and get a finished, sourced research briefing ($0.50). Paid in USDC on Base via the x402 protocol — no API key, no account.",
       contact: { name: "WebReader", url: `${ORIGIN}/` },
     },
     servers: [{ url: ORIGIN }],
@@ -78,9 +78,9 @@ export async function GET() {
       "/api/read-lite": {
         post: {
           operationId: "readPageLite",
-          summary: "Fetch a web page as clean Markdown (lite, low-cost tier)",
+          summary: "Scrape a web page to Markdown (lite, low-cost tier)",
           description:
-            "Fetch any web page and return its main content as clean, AI-readable Markdown — the low-cost lite tier for high-volume agent loops. Same extraction as /api/read; Markdown only, no research synthesis. Pay per call — no API key, no account.",
+            "Scrape a web page to Markdown for AI agents: fetch any URL and extract clean, AI-readable Markdown with title, excerpt, and wordCount. Works on articles, docs, and blogs; ads and navigation stripped. Pay per call — no API key, no account.",
           security: [{ x402: [] }],
           "x-payment-info": paymentInfo(readLitePrice),
           requestBody: {

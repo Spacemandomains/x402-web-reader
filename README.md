@@ -21,7 +21,7 @@ Coinbase x402 Bazaar.
 
 ## Lite endpoint
 
-- `POST /api/read-lite` with `{ "url": "https://…" }` — **$0.005 per call**.
+- `POST /api/read-lite` with `{ "url": "https://…" }` — **$0.002 per call**.
 - The high-volume loop tier of `/api/read`: same extraction pipeline
   (Readability + Turndown, Firecrawl fallback when configured), URL in and
   clean Markdown out — nothing else. No search, no synthesis.
@@ -57,7 +57,7 @@ curl -X POST http://localhost:3000/api/read \
 | `X402_NETWORK`    | `eip155:84532` Base Sepolia testnet (default) · `eip155:8453` Base mainnet |
 | `FACILITATOR_URL` | Facilitator that verifies/settles payments (default: public testnet facilitator) |
 | `PRICE`           | Price per read (default `$0.02`)                              |
-| `READ_LITE_PRICE` | Price per lite read (default `$0.005`)                        |
+| `READ_LITE_PRICE` | Price per lite read (default `$0.002`)                        |
 | `RESEARCH_PRICE`  | Price per research call (default `$0.50`)                     |
 | `TAVILY_API_KEY`  | Tavily key — required for `/api/research` (search + extraction) |
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | Optional LLM key for briefing synthesis (first set wins) |

@@ -22,14 +22,12 @@ export interface CatalogService {
 /**
  * Read-Lite's x402 resource description — the exact string carried in its
  * 402 challenge (app/api/read-lite/route.ts imports this too).
- * Front-loads the phrases agents search for ("read a web page",
- * "web reader", "fetch URL", "extract text", "scrape page to clean
- * Markdown"). 234 characters: inside the 205–269 proven-good zone and
+ * Leads with the exact buyer query "Scrape a web page to Markdown", names return fields (title, excerpt, wordCount) and coverage. 238 characters: inside the 205–269 proven-good zone and
  * under the ~270-char CDP limit (see the Nov 24 Token Verdict lesson —
  * longer descriptions break CDP payment verification).
  */
 export const READ_LITE_DESCRIPTION =
-  "Read a web page — web reader for AI agents: fetch any URL, extract text and scrape a page to clean Markdown, URL-to-Markdown for articles and docs. Low-cost lite tier for high-volume agent loops. Pay per call — no API key, no account.";
+  "Scrape a web page to Markdown for AI agents: fetch any URL and extract clean, AI-readable Markdown with title, excerpt, and wordCount. Works on articles, docs, and blogs; ads and navigation stripped. Pay per call — no API key, no account.";
 
 /**
  * Deal Verdict's x402 resource description — the exact string carried in
@@ -45,10 +43,10 @@ export const DEAL_VERDICT_DESCRIPTION =
 export const SERVICES: CatalogService[] = [
   {
     slug: "read-lite",
-    name: "WebReader Lite — Read a Web Page",
+    name: "WebReader Lite — Scrape a Web Page to Markdown",
     description: READ_LITE_DESCRIPTION,
     priceEnv: "READ_LITE_PRICE",
-    defaultPrice: "$0.005",
+    defaultPrice: "$0.002",
     inputExample: { url: "https://example.com" },
     inputRequired: ["url"],
     tags: ["x402", "web-reader", "read-web-page", "fetch-url", "web-scraping", "markdown", "paid-api"],
