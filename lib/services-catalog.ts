@@ -46,7 +46,7 @@ export const SERVICES: CatalogService[] = [
     name: "WebReader Lite — Scrape a Web Page to Markdown",
     description: READ_LITE_DESCRIPTION,
     priceEnv: "READ_LITE_PRICE",
-    defaultPrice: "$0.002",
+    defaultPrice: "$0.001",
     inputExample: { url: "https://example.com" },
     inputRequired: ["url"],
     tags: ["x402", "web-reader", "read-web-page", "fetch-url", "web-scraping", "markdown", "paid-api"],
