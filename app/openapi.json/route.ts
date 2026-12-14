@@ -80,7 +80,7 @@ export async function GET() {
           operationId: "readPageLite",
           summary: "Scrape a web page to Markdown (lite, low-cost tier)",
           description:
-            "Scrape a web page to Markdown for AI agents: fetch any URL and extract clean, AI-readable Markdown with title, excerpt, and wordCount. Works on articles, docs, and blogs; ads and navigation stripped. Pay per call — no API key, no account.",
+            "Scrape a web page to Markdown. Web scraping API and URL to markdown converter: fetch any public URL (article, docs, blog, product page) and get its main content as clean, LLM-ready Markdown for AI agents and RAG, with title, excerpt and wordCount; ads, navigation and boilerplate stripped. The web scraper for one URL you already have. $0.001 per call, no API key; failed fetches are not charged.",
           security: [{ x402: [] }],
           "x-payment-info": paymentInfo(readLitePrice),
           requestBody: {
