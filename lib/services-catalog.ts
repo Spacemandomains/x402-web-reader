@@ -44,11 +44,12 @@ export const DEAL_VERDICT_DESCRIPTION =
 /**
  * Read's x402 resource description — exact string in its 402 challenge
  * (app/api/read/route.ts imports this). Same extraction pipeline as
- * read-lite, so priced at the scrape-shelf median $0.002 (was $0.02).
- * 466 characters.
+ * read-lite; repositioned Dec 15, 2026 to the "Read Web Page" /
+ * article-extraction shelf read-lite doesn't occupy, at $0.002.
+ * 482 characters.
  */
 export const READ_DESCRIPTION =
-  "URL to markdown API: read a web page as Markdown, scrape a web page to Markdown with this web scraping API and webpage to markdown converter: POST {url, format: markdown|text|html, max_chars} or Firecrawl-compatible {url, formats:[\"markdown\"]} and read data.markdown + data.metadata. Returns clean LLM-ready Markdown, plain text or HTML main content with title, excerpt, byline, siteName, publishedTime, wordCount, truncated flag. $0.002 per call, no API key; failed fetches are not charged.";
+  "Read web page API: read a web page and extract article text as clean Markdown - web page reader and article extraction API: POST {url, format: markdown|text|html, max_chars} or Firecrawl-compatible {url, formats:[\"markdown\"]} and read data.markdown + data.metadata. Returns main-content Markdown, plain text or HTML with title, excerpt, byline, siteName, publishedTime, wordCount, truncated flag; ads/navigation stripped. $0.002 per call, no API key; failed fetches are not charged.";
 
 /**
  * Research's x402 resource description — exact string in its 402

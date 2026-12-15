@@ -94,8 +94,8 @@ const routes = {
       network,
     },
     description: READ_DESCRIPTION,
-    serviceName: "WebReader",
-    tags: ["url to markdown", "scrape url to markdown", "web scraping", "webpage to markdown", "html to markdown", "fetch url"],
+    serviceName: "Read Web Page",
+    tags: ["read web page", "web page reader", "extract article text", "article extraction", "read url", "fetch url"],
     mimeType: "application/json",
     extensions: declareDiscoveryExtension({
       input: { url: "https://example.com", format: "markdown", max_chars: 500 },
