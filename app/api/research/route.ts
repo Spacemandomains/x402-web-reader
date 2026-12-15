@@ -10,6 +10,7 @@ import {
 } from "@x402/extensions/bazaar";
 import { createFacilitatorConfig } from "@coinbase/x402";
 import { runResearch } from "@/lib/research";
+import { RESEARCH_DESCRIPTION } from "@/lib/services-catalog";
 
 // Research runs (search + synthesis) take longer than a page read.
 export const maxDuration = 180;
@@ -81,8 +82,7 @@ const routes = {
       price,
       network,
     },
-    description:
-      "Ask a research question and get a finished, sourced briefing in Markdown — multiple web sources searched, read, and synthesized with citations. Pay per call — no API key, no account.",
+    description: RESEARCH_DESCRIPTION,
     mimeType: "application/json",
     extensions: declareDiscoveryExtension({
       input: {

@@ -24,7 +24,9 @@ export interface CatalogService {
  * 402 challenge (app/api/read-lite/route.ts imports this too).
  * Leads with the exact buyer query "Scrape a web page to Markdown", names return fields (title, excerpt, wordCount) and coverage. 238 characters: inside the 205–269 proven-good zone and
  * under the ~270-char CDP limit (see the Nov 24 Token Verdict lesson —
- * longer descriptions break CDP payment verification).
+ * longer descriptions break CDP payment verification). NOTE: the live
+ * string is 396 characters and settles fine (Dec 14, 2026) — the proven
+ * ceiling is ~500, not ~270.
  */
 export const READ_LITE_DESCRIPTION =
   "Scrape a web page to Markdown. Web scraping API and URL to markdown converter: fetch any public URL (article, docs, blog, product page) and get its main content as clean, LLM-ready Markdown for AI agents and RAG, with title, excerpt and wordCount; ads, navigation and boilerplate stripped. The web scraper for one URL you already have. $0.001 per call, no API key; failed fetches are not charged.";
@@ -32,13 +34,28 @@ export const READ_LITE_DESCRIPTION =
 /**
  * Deal Verdict's x402 resource description — the exact string carried in
  * its 402 challenge (app/api/deal-verdict/route.ts imports this too).
- * Front-loads the phrases shopping agents search for ("deal check",
- * "shopping agents", "Black Friday price", "real deal", "fake discount").
- * 244 characters: inside the 205–269 proven-good zone and under the
- * ~270-char CDP limit.
+ * Winning pattern (Dec 14, 2026): query variants repeated ("price check",
+ * "good deal", "fake discount", "compare prices", "lowest price"), named
+ * return fields, use-case, errors-not-charged. 499 characters.
  */
 export const DEAL_VERDICT_DESCRIPTION =
-  "Deal check for shopping agents — is this Black Friday price a real deal or a fake discount? Send a product and the price you found; get a verdict (real_deal / fake_discount / overpriced), the lowest price found, and cited sources. Pay per call.";
+  "Price check API for shopping agents: is this price a good deal, or a fake discount? Send product + price you found (optional compareAtPrice 'was' price); get deal verdict (real_deal, fake_discount, overpriced, fair), lowestFound (price, sourceUrl, store), typicalPrice, savingsVsTypical, sourceCount and cited per-store prices from live retailer/web sources - never invented. Compare prices, find the lowest price before your agent buys. $0.01 per call, no API key; insufficient data is not charged.";
+
+/**
+ * Read's x402 resource description — exact string in its 402 challenge
+ * (app/api/read/route.ts imports this). Same extraction pipeline as
+ * read-lite, so priced at the scrape-shelf median $0.002 (was $0.02).
+ * 483 characters.
+ */
+export const READ_DESCRIPTION =
+  "Read a web page as Markdown: fetch web page content from any public URL (article, docs, blog, product page) and extract the main article text as clean, LLM-ready Markdown for AI agents and RAG. Web page reader and URL to markdown converter returning url, title, excerpt, markdown and wordCount; ads, navigation and boilerplate stripped. Use to read a page, scrape a URL, or extract text from a link your agent already has. $0.002 per call, no API key; failed fetches are not charged.";
+
+/**
+ * Research's x402 resource description — exact string in its 402
+ * challenge (app/api/research/route.ts imports this). 496 characters.
+ */
+export const RESEARCH_DESCRIPTION =
+  "Deep research API: ask a research question, get a finished, sourced research briefing - web research with citations, not raw results. Searches the web, reads up to 8 sources, synthesizes a Markdown research report with inline citations and a source list. Returns question, briefing, sources (title, url), sourceCount, wordCount. Use for market research, due diligence, fact-checking, or any question your agent must answer with sources. $0.50 per call, no API key; failed research is not charged.";
 
 export const SERVICES: CatalogService[] = [
   {
@@ -64,10 +81,9 @@ export const SERVICES: CatalogService[] = [
   {
     slug: "read",
     name: "WebReader — Read a Web Page",
-    description:
-      "Fetch any web page and return its main content as clean, AI-readable Markdown. Pay per call — no API key, no account.",
+    description: READ_DESCRIPTION,
     priceEnv: "PRICE",
-    defaultPrice: "$0.02",
+    defaultPrice: "$0.002",
     inputExample: { url: "https://example.com" },
     inputRequired: ["url"],
     tags: ["x402", "web-reader", "read-web-page", "fetch-url", "web-scraping", "markdown", "paid-api"],
@@ -75,8 +91,7 @@ export const SERVICES: CatalogService[] = [
   {
     slug: "research",
     name: "WebReader Research — Sourced Research Briefing",
-    description:
-      "Ask a research question and get a finished, sourced briefing in Markdown — multiple web sources searched, read, and synthesized with citations. Pay per call — no API key, no account.",
+    description: RESEARCH_DESCRIPTION,
     priceEnv: "RESEARCH_PRICE",
     defaultPrice: "$0.50",
     inputExample: {

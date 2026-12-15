@@ -1,4 +1,10 @@
 import { NextResponse } from "next/server";
+import {
+  DEAL_VERDICT_DESCRIPTION,
+  READ_DESCRIPTION,
+  READ_LITE_DESCRIPTION,
+  RESEARCH_DESCRIPTION,
+} from "@/lib/services-catalog";
 
 // Machine-readable service description for x402 directories (x402scan
 // reads /openapi.json first). Prices mirror the live routes' env config.
@@ -8,7 +14,7 @@ function usd(priceEnv: string | undefined, fallback: string): string {
   return (priceEnv ?? fallback).replace(/^\$/, "");
 }
 
-const readPrice = usd(process.env.PRICE, "$0.02");
+const readPrice = usd(process.env.PRICE, "$0.002");
 const readLitePrice = usd(process.env.READ_LITE_PRICE, "$0.001");
 const dealVerdictPrice = usd(process.env.DEAL_VERDICT_PRICE, "$0.01");
 const researchPrice = usd(process.env.RESEARCH_PRICE, "$0.50");
@@ -30,7 +36,7 @@ export async function GET() {
       title: "WebReader",
       version: "1.0.0",
       description:
-        "Pay-per-call web reading, deal checks, and research for AI agents. POST a URL and get the page back as clean Markdown ($0.02, or $0.001 via the lite tier for high-volume loops), POST a product and the price you found and get a deal verdict ($0.01), or POST a question and get a finished, sourced research briefing ($0.50). Paid in USDC on Base via the x402 protocol — no API key, no account.",
+        "Pay-per-call web reading, deal checks, and research for AI agents. POST a URL and get the page back as clean Markdown ($0.002, or $0.001 via the lite tier for high-volume loops), POST a product and the price you found and get a deal verdict ($0.01), or POST a question and get a finished, sourced research briefing ($0.50). Paid in USDC on Base via the x402 protocol — no API key, no account.",
       contact: { name: "WebReader", url: `${ORIGIN}/` },
     },
     servers: [{ url: ORIGIN }],
@@ -39,8 +45,7 @@ export async function GET() {
         post: {
           operationId: "readPage",
           summary: "Fetch a web page as clean Markdown",
-          description:
-            "Fetch any web page and return its main content as clean, AI-readable Markdown. Pay per call — no API key, no account.",
+          description: READ_DESCRIPTION,
           security: [{ x402: [] }],
           "x-payment-info": paymentInfo(readPrice),
           requestBody: {
@@ -79,8 +84,7 @@ export async function GET() {
         post: {
           operationId: "readPageLite",
           summary: "Scrape a web page to Markdown (lite, low-cost tier)",
-          description:
-            "Scrape a web page to Markdown. Web scraping API and URL to markdown converter: fetch any public URL (article, docs, blog, product page) and get its main content as clean, LLM-ready Markdown for AI agents and RAG, with title, excerpt and wordCount; ads, navigation and boilerplate stripped. The web scraper for one URL you already have. $0.001 per call, no API key; failed fetches are not charged.",
+          description: READ_LITE_DESCRIPTION,
           security: [{ x402: [] }],
           "x-payment-info": paymentInfo(readLitePrice),
           requestBody: {
@@ -119,8 +123,7 @@ export async function GET() {
         post: {
           operationId: "dealVerdict",
           summary: "Check whether a price is a real deal or a fake discount",
-          description:
-            "Deal check for shopping agents: send a product and the price you found; get a deterministic verdict (real_deal / fake_discount / overpriced / fair), the lowest price found, and cited sources. Prices are extracted from live web sources — never invented. Pay per call — no API key, no account.",
+          description: DEAL_VERDICT_DESCRIPTION,
           security: [{ x402: [] }],
           "x-payment-info": paymentInfo(dealVerdictPrice),
           requestBody: {
@@ -176,8 +179,7 @@ export async function GET() {
         post: {
           operationId: "researchQuestion",
           summary: "Get a sourced research briefing",
-          description:
-            "Ask a research question and get a finished, sourced briefing in Markdown — multiple web sources searched, read, and synthesized with citations. Pay per call — no API key, no account.",
+          description: RESEARCH_DESCRIPTION,
           security: [{ x402: [] }],
           "x-payment-info": paymentInfo(researchPrice),
           requestBody: {

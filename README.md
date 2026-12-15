@@ -3,7 +3,7 @@
 [![WebReader on x402-list](https://x402-list.com/badge/webreader.svg)](https://x402-list.com/services/webreader?utm_source=badge&utm_medium=referral&utm_campaign=embed) [![WebReader uptime on x402-list](https://x402-list.com/badge/webreader.svg?data=uptime)](https://x402-list.com/services/webreader?utm_source=badge&utm_medium=referral&utm_campaign=embed)
 
 Send any URL, get the page's main content back as clean, AI-readable
-Markdown. Agents pay **$0.02 per read** in USDC on Base via the
+Markdown. Agents pay **$0.002 per read** in USDC on Base via the
 [x402 protocol](https://x402.org) — no API key, no account, no subscription.
 
 Built for listing on [Agentic Market](https://agentic.market) and the
@@ -56,7 +56,7 @@ curl -X POST http://localhost:3000/api/read \
 | `PAY_TO_ADDRESS`  | Coinbase Wallet address (Base) that receives payments. Unset = free mode. |
 | `X402_NETWORK`    | `eip155:84532` Base Sepolia testnet (default) · `eip155:8453` Base mainnet |
 | `FACILITATOR_URL` | Facilitator that verifies/settles payments (default: public testnet facilitator) |
-| `PRICE`           | Price per read (default `$0.02`)                              |
+| `PRICE`           | Price per read (default `$0.002`)                              |
 | `READ_LITE_PRICE` | Price per lite read (default `$0.001`)                        |
 | `RESEARCH_PRICE`  | Price per research call (default `$0.50`)                     |
 | `TAVILY_API_KEY`  | Tavily key — required for `/api/research` (search + extraction) |

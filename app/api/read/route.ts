@@ -10,6 +10,7 @@ import {
 } from "@x402/extensions/bazaar";
 import { createFacilitatorConfig } from "@coinbase/x402";
 import { extractPage } from "@/lib/extract";
+import { READ_DESCRIPTION } from "@/lib/services-catalog";
 
 // ---------------------------------------------------------------------------
 // Configuration (environment variables — see .env.example)
@@ -22,13 +23,14 @@ import { extractPage } from "@/lib/extract";
 //   CDP_API_KEY_ID / CDP_API_KEY_SECRET
 //                    When both are set, payments settle through Coinbase's
 //                    CDP facilitator (required for Bazaar cataloging).
-//   PRICE            Price per read, e.g. "$0.02" (default)
+//   PRICE            Price per read, e.g. "$0.002" (default; same
+//                    extraction as read-lite, scrape-shelf median)
 // ---------------------------------------------------------------------------
 const payTo = process.env.PAY_TO_ADDRESS as `0x${string}` | undefined;
 const network = (process.env.X402_NETWORK ?? "eip155:84532") as Network;
 const facilitatorUrl =
   process.env.FACILITATOR_URL ?? "https://x402.org/facilitator";
-const price = process.env.PRICE ?? "$0.02";
+const price = process.env.PRICE ?? "$0.002";
 
 // CDP keys present → settle through Coinbase CDP (signed JWT auth handled by
 // @coinbase/x402). Otherwise fall back to the plain facilitator URL (e.g.
@@ -58,7 +60,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
 
   try {
     const page = await extractPage(url);
-    await logPayment(request, "webreader/read", 0.02);
+    await logPayment(request, "webreader/read", 0.002);
     return NextResponse.json(page);
   } catch (err) {
     const message = err instanceof Error ? err.message : "Extraction failed";
@@ -80,8 +82,7 @@ const routes = {
       price,
       network,
     },
-    description:
-      "Fetch any web page and return its main content as clean, AI-readable Markdown. Pay per call — no API key, no account.",
+    description: READ_DESCRIPTION,
     mimeType: "application/json",
     extensions: declareDiscoveryExtension({
       input: { url: "https://example.com" },
