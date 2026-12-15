@@ -10,6 +10,7 @@ import {
 } from "@x402/extensions/bazaar";
 import { createFacilitatorConfig } from "@coinbase/x402";
 import { extractPage } from "@/lib/extract";
+import { parseReadOptions, shapeReadResponse } from "@/lib/read-response";
 import { READ_LITE_DESCRIPTION } from "@/lib/services-catalog";
 
 // ---------------------------------------------------------------------------
@@ -50,10 +51,20 @@ async function handler(request: NextRequest): Promise<NextResponse> {
     );
   }
 
+  let options;
+  try {
+    options = parseReadOptions(body);
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Invalid options" },
+      { status: 400 },
+    );
+  }
+
   try {
     const page = await extractPage(url);
     await logPayment(request, "webreader/read-lite", 0.001);
-    return NextResponse.json(page);
+    return NextResponse.json(shapeReadResponse(page, options));
   } catch (err) {
     const message = err instanceof Error ? err.message : "Extraction failed";
     // 502 (not <400) so withX402 does NOT settle payment for failed reads.
@@ -75,13 +86,30 @@ const routes = {
     description: READ_LITE_DESCRIPTION,
     mimeType: "application/json",
     extensions: declareDiscoveryExtension({
-      input: { url: "https://example.com" },
+      input: { url: "https://example.com", format: "markdown", max_chars: 500 },
       inputSchema: {
         properties: {
           url: {
             type: "string",
             description:
               "The web page URL to fetch and convert to Markdown.",
+          },
+          format: {
+            type: "string",
+            enum: ["markdown", "text", "html"],
+            description:
+              'Content format to return: "markdown" (default), "text" (plain text) or "html" (main-content HTML).',
+          },
+          formats: {
+            type: "array",
+            items: { type: "string", enum: ["markdown", "text", "html"] },
+            description:
+              'Firecrawl-compatible mode: send formats:["markdown"] and read data.markdown and data.metadata from the response.',
+          },
+          max_chars: {
+            type: "integer",
+            description:
+              "Truncate returned content to this many characters; response carries truncated:true when applied.",
           },
         },
         required: ["url"],
@@ -95,6 +123,22 @@ const routes = {
           markdown:
             "# Example Domain\n\nThis domain is for use in documentation examples without needing permission.",
           wordCount: 12,
+          format: "markdown",
+          content:
+            "# Example Domain\n\nThis domain is for use in documentation examples without needing permission.",
+          byline: null,
+          truncated: false,
+          metadata: {
+            title: "Example Domain",
+            description: "This domain is for use in documentation examples.",
+            sourceURL: "https://example.com",
+            wordCount: 12,
+            byline: null,
+            siteName: null,
+            publishedTime: null,
+            format: "markdown",
+            truncated: false,
+          },
         },
       },
     }),

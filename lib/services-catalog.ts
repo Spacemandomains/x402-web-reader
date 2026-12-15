@@ -22,14 +22,14 @@ export interface CatalogService {
 /**
  * Read-Lite's x402 resource description — the exact string carried in its
  * 402 challenge (app/api/read-lite/route.ts imports this too).
- * Leads with the exact buyer query "Scrape a web page to Markdown", names return fields (title, excerpt, wordCount) and coverage. 238 characters: inside the 205–269 proven-good zone and
+ * Leads with the exact buyer query "Scrape a web page to Markdown", names return fields (title, excerpt, wordCount) and coverage. 477 characters, inside
  * under the ~270-char CDP limit (see the Nov 24 Token Verdict lesson —
  * longer descriptions break CDP payment verification). NOTE: the live
  * string is 396 characters and settles fine (Dec 14, 2026) — the proven
  * ceiling is ~500, not ~270.
  */
 export const READ_LITE_DESCRIPTION =
-  "Scrape a web page to Markdown. Web scraping API and URL to markdown converter: fetch any public URL (article, docs, blog, product page) and get its main content as clean, LLM-ready Markdown for AI agents and RAG, with title, excerpt and wordCount; ads, navigation and boilerplate stripped. The web scraper for one URL you already have. $0.001 per call, no API key; failed fetches are not charged.";
+  "Scrape a web page to Markdown. Web scraping API, URL to markdown converter, scrape URL to markdown: POST {url, format: markdown|text|html, max_chars} or Firecrawl-compatible {url, formats:[\"markdown\"]} and read data.markdown + data.metadata. Returns clean LLM-ready Markdown, plain text or HTML main content with title, excerpt, byline, siteName, publishedTime, wordCount and truncated flag; ads/navigation stripped. $0.001 per call, no API key; failed fetches are not charged.";
 
 /**
  * Deal Verdict's x402 resource description — the exact string carried in
@@ -45,10 +45,10 @@ export const DEAL_VERDICT_DESCRIPTION =
  * Read's x402 resource description — exact string in its 402 challenge
  * (app/api/read/route.ts imports this). Same extraction pipeline as
  * read-lite, so priced at the scrape-shelf median $0.002 (was $0.02).
- * 483 characters.
+ * 466 characters.
  */
 export const READ_DESCRIPTION =
-  "Read a web page as Markdown: fetch web page content from any public URL (article, docs, blog, product page) and extract the main article text as clean, LLM-ready Markdown for AI agents and RAG. Web page reader and URL to markdown converter returning url, title, excerpt, markdown and wordCount; ads, navigation and boilerplate stripped. Use to read a page, scrape a URL, or extract text from a link your agent already has. $0.002 per call, no API key; failed fetches are not charged.";
+  "Read a web page as Markdown. Scrape a web page to Markdown with this web scraping API and URL to markdown converter: POST {url, format: markdown|text|html, max_chars} or Firecrawl-compatible {url, formats:[\"markdown\"]} and read data.markdown + data.metadata. Returns clean LLM-ready Markdown, plain text or HTML main content with title, excerpt, byline, siteName, publishedTime, wordCount, truncated flag. $0.002 per call, no API key; failed fetches are not charged.";
 
 /**
  * Research's x402 resource description — exact string in its 402
@@ -64,9 +64,9 @@ export const SERVICES: CatalogService[] = [
     description: READ_LITE_DESCRIPTION,
     priceEnv: "READ_LITE_PRICE",
     defaultPrice: "$0.001",
-    inputExample: { url: "https://example.com" },
+    inputExample: { url: "https://example.com", format: "markdown", max_chars: 500 },
     inputRequired: ["url"],
-    tags: ["x402", "web-reader", "read-web-page", "fetch-url", "web-scraping", "markdown", "paid-api"],
+    tags: ["x402", "web-reader", "read-web-page", "fetch-url", "web-scraping", "scrape-url-to-markdown", "markdown", "firecrawl-compatible", "paid-api"],
   },
   {
     slug: "deal-verdict",

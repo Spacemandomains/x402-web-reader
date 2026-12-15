@@ -9,6 +9,14 @@ export interface ExtractedPage {
   excerpt: string | null;
   markdown: string;
   wordCount: number;
+  /** Plain-text main content (leader-shape format: "text"). */
+  text?: string;
+  /** Main-content HTML (leader-shape format: "html"). */
+  html?: string;
+  /** Author byline when the page/extractor provides one, else null. */
+  byline?: string | null;
+  siteName?: string | null;
+  publishedTime?: string | null;
 }
 
 const MAX_BYTES = 5_000_000; // 5 MB page cap
@@ -89,7 +97,32 @@ async function extractLocally(rawUrl: string): Promise<ExtractedPage> {
   }
 
   const dom = new JSDOM(html, { url: finalUrl });
-  const reader = new Readability(dom.window.document);
+  const doc = dom.window.document;
+  // Page metadata from meta tags only — never fabricated, null when absent.
+  const meta = (...selectors: string[]): string | null => {
+    for (const selector of selectors) {
+      const value = doc
+        .querySelector(selector)
+        ?.getAttribute("content")
+        ?.trim();
+      if (value) return value;
+    }
+    return null;
+  };
+  const pageMeta = {
+    description: meta(
+      'meta[name="description"]',
+      'meta[property="og:description"]',
+    ),
+    byline: meta('meta[name="author"]', 'meta[property="article:author"]'),
+    siteName: meta('meta[property="og:site_name"]'),
+    publishedTime: meta(
+      'meta[property="article:published_time"]',
+      'meta[name="date"]',
+    ),
+  };
+
+  const reader = new Readability(doc);
   const article = reader.parse();
 
   if (article && article.content) {
@@ -97,15 +130,20 @@ async function extractLocally(rawUrl: string): Promise<ExtractedPage> {
     const words = markdown.split(/\s+/).filter(Boolean).length;
     return {
       url: finalUrl,
-      title: article.title || dom.window.document.title || "",
-      excerpt: article.excerpt ?? null,
+      title: article.title || doc.title || "",
+      excerpt: article.excerpt ?? pageMeta.description,
       markdown,
       wordCount: words,
+      text: (article.textContent ?? "").replace(/\s+/g, " ").trim(),
+      html: article.content,
+      byline: article.byline ?? pageMeta.byline,
+      siteName: article.siteName ?? pageMeta.siteName,
+      publishedTime: article.publishedTime ?? pageMeta.publishedTime,
     };
   }
 
   // Fallback: no article structure found — return the page's visible text.
-  const fallbackText = (dom.window.document.body?.textContent ?? "")
+  const fallbackText = (doc.body?.textContent ?? "")
     .replace(/\s+/g, " ")
     .trim();
   if (!fallbackText) {
@@ -113,10 +151,15 @@ async function extractLocally(rawUrl: string): Promise<ExtractedPage> {
   }
   return {
     url: finalUrl,
-    title: dom.window.document.title || "",
-    excerpt: null,
+    title: doc.title || "",
+    excerpt: pageMeta.description,
     markdown: fallbackText,
     wordCount: fallbackText.split(/\s+/).filter(Boolean).length,
+    text: fallbackText,
+    html: doc.body?.innerHTML ?? "",
+    byline: pageMeta.byline,
+    siteName: pageMeta.siteName,
+    publishedTime: pageMeta.publishedTime,
   };
 }
 

@@ -29,6 +29,34 @@ const paymentRequiredResponse = {
     "Payment required. The response carries an x402 v2 payment challenge in the Payment-Required header: pay in USDC on Base (eip155:8453) and retry the POST with the payment payload. No API key or account is needed.",
 };
 
+const readInputSchema = {
+  type: "object",
+  properties: {
+    url: {
+      type: "string",
+      description: "The web page URL to fetch and convert to Markdown.",
+    },
+    format: {
+      type: "string",
+      enum: ["markdown", "text", "html"],
+      description:
+        'Content format: "markdown" (default), "text" (plain text) or "html" (main-content HTML).',
+    },
+    formats: {
+      type: "array",
+      items: { type: "string", enum: ["markdown", "text", "html"] },
+      description:
+        'Firecrawl-compatible mode: send formats:["markdown"] and read data.markdown and data.metadata.',
+    },
+    max_chars: {
+      type: "integer",
+      description:
+        "Truncate returned content to this many characters; truncated:true when applied.",
+    },
+  },
+  required: ["url"],
+};
+
 export async function GET() {
   return NextResponse.json({
     openapi: "3.1.0",
@@ -52,25 +80,15 @@ export async function GET() {
             required: true,
             content: {
               "application/json": {
-                schema: {
-                  type: "object",
-                  properties: {
-                    url: {
-                      type: "string",
-                      description:
-                        "The web page URL to fetch and convert to Markdown.",
-                    },
-                  },
-                  required: ["url"],
-                },
-                example: { url: "https://example.com" },
+                schema: readInputSchema,
+                example: { url: "https://example.com", format: "markdown", max_chars: 500 },
               },
             },
           },
           responses: {
             "200": {
               description:
-                "The page content as Markdown, with title, excerpt, and word count.",
+                "Scraped main content (markdown/text/html) with title, excerpt, byline, siteName, publishedTime, wordCount, truncated flag and metadata; Firecrawl-compatible data.markdown + data.metadata when formats is sent.",
             },
             "402": paymentRequiredResponse,
             "502": {
@@ -91,25 +109,15 @@ export async function GET() {
             required: true,
             content: {
               "application/json": {
-                schema: {
-                  type: "object",
-                  properties: {
-                    url: {
-                      type: "string",
-                      description:
-                        "The web page URL to fetch and convert to Markdown.",
-                    },
-                  },
-                  required: ["url"],
-                },
-                example: { url: "https://example.com" },
+                schema: readInputSchema,
+                example: { url: "https://example.com", format: "markdown", max_chars: 500 },
               },
             },
           },
           responses: {
             "200": {
               description:
-                "The page content as Markdown, with title, excerpt, and word count.",
+                "Scraped main content (markdown/text/html) with title, excerpt, byline, siteName, publishedTime, wordCount, truncated flag and metadata; Firecrawl-compatible data.markdown + data.metadata when formats is sent.",
             },
             "402": paymentRequiredResponse,
             "502": {

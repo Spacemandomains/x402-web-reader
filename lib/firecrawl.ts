@@ -36,7 +36,10 @@ export async function extractWithFirecrawl(
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
-      body: JSON.stringify({ url: url.toString(), formats: ["markdown"] }),
+      body: JSON.stringify({
+        url: url.toString(),
+        formats: ["markdown", "html"],
+      }),
     });
     if (!res.ok) {
       throw new Error(`Firecrawl returned HTTP ${res.status}`);
@@ -45,6 +48,7 @@ export async function extractWithFirecrawl(
       success?: boolean;
       data?: {
         markdown?: string;
+        html?: string;
         metadata?: Record<string, unknown>;
       };
     };
@@ -61,6 +65,11 @@ export async function extractWithFirecrawl(
       excerpt: str(meta.description) ?? str(meta.ogDescription) ?? null,
       markdown,
       wordCount: markdown.split(/\s+/).filter(Boolean).length,
+      html: str(json.data?.html) ?? undefined,
+      byline: str(meta.author) ?? null,
+      siteName: str(meta.ogSiteName) ?? str(meta.siteName) ?? null,
+      publishedTime:
+        str(meta.publishedTime) ?? str(meta.articlePublishedTime) ?? null,
     };
   } finally {
     clearTimeout(timer);
