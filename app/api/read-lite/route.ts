@@ -84,6 +84,8 @@ const routes = {
       network,
     },
     description: READ_LITE_DESCRIPTION,
+    serviceName: "URL to Markdown — Scrape Web Page to Markdown",
+    tags: ["url to markdown", "scrape url to markdown", "web scraping", "webpage to markdown", "html to markdown", "fetch url"],
     mimeType: "application/json",
     extensions: declareDiscoveryExtension({
       input: { url: "https://example.com", format: "markdown", max_chars: 500 },
