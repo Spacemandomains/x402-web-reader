@@ -130,6 +130,8 @@ const routes = {
       network,
     },
     description: DEAL_VERDICT_DESCRIPTION,
+    serviceName: "Deal Verdict",
+    tags: ["price check", "deal check", "fake discount", "compare prices", "lowest price", "shopping agent"],
     mimeType: "application/json",
     extensions: declareDiscoveryExtension({
       input: { product: "Apple AirPods Pro 2", price: 189 },

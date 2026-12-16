@@ -83,6 +83,8 @@ const routes = {
       network,
     },
     description: RESEARCH_DESCRIPTION,
+    serviceName: "Deep Research",
+    tags: ["deep research", "research briefing", "web research", "sourced report", "due diligence"],
     mimeType: "application/json",
     extensions: declareDiscoveryExtension({
       input: {
