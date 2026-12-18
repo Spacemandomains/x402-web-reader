@@ -29,7 +29,7 @@ export interface CatalogService {
  * ceiling is ~500, not ~270.
  */
 export const READ_LITE_DESCRIPTION =
-  "URL to markdown API: scrape a web page to Markdown, scrape URL to markdown, webpage to markdown converter: POST {url, format: markdown|text|html, max_chars} or Firecrawl-compatible {url, formats:[\"markdown\"]} and read data.markdown + data.metadata. Returns clean LLM-ready Markdown, plain text or HTML main content with title, excerpt, byline, siteName, publishedTime, wordCount and truncated flag; ads/navigation stripped. $0.001 per call, no API key; failed fetches are not charged.";
+  "URL to markdown API: scrape a web page to Markdown, scrape URL to markdown, webpage to markdown converter: POST {url, format: markdown|text|html, max_chars} or Firecrawl-compatible {url, formats:[\"markdown\"]} and read data.markdown + data.metadata. Returns clean LLM-ready Markdown, plain text or HTML main content with title, excerpt, byline, siteName, publishedTime, wordCount and truncated flag; ads/navigation stripped. $0.002 per call, no API key; failed fetches are not charged.";
 
 /**
  * Deal Verdict's x402 resource description — the exact string carried in
@@ -64,7 +64,7 @@ export const SERVICES: CatalogService[] = [
     name: "WebReader Lite — Scrape a Web Page to Markdown",
     description: READ_LITE_DESCRIPTION,
     priceEnv: "READ_LITE_PRICE",
-    defaultPrice: "$0.001",
+    defaultPrice: "$0.002",
     inputExample: { url: "https://example.com", format: "markdown", max_chars: 500 },
     inputRequired: ["url"],
     tags: ["x402", "web-reader", "read-web-page", "fetch-url", "web-scraping", "scrape-url-to-markdown", "markdown", "firecrawl-compatible", "paid-api"],
