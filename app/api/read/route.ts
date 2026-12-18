@@ -24,14 +24,14 @@ import { READ_DESCRIPTION } from "@/lib/services-catalog";
 //   CDP_API_KEY_ID / CDP_API_KEY_SECRET
 //                    When both are set, payments settle through Coinbase's
 //                    CDP facilitator (required for Bazaar cataloging).
-//   PRICE            Price per read, e.g. "$0.002" (default; same
-//                    extraction as read-lite, scrape-shelf median)
+//   PRICE            Price per read (default "$0.005"; Web Read hero,
+//                    same extraction as read-lite)
 // ---------------------------------------------------------------------------
 const payTo = process.env.PAY_TO_ADDRESS as `0x${string}` | undefined;
 const network = (process.env.X402_NETWORK ?? "eip155:84532") as Network;
 const facilitatorUrl =
   process.env.FACILITATOR_URL ?? "https://x402.org/facilitator";
-const price = process.env.PRICE ?? "$0.002";
+const price = process.env.PRICE ?? "$0.005";
 
 // CDP keys present → settle through Coinbase CDP (signed JWT auth handled by
 // @coinbase/x402). Otherwise fall back to the plain facilitator URL (e.g.
@@ -71,7 +71,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
 
   try {
     const page = await extractPage(url);
-    await logPayment(request, "webreader/read", 0.002);
+    await logPayment(request, "webreader/read", 0.005);
     return NextResponse.json(shapeReadResponse(page, options));
   } catch (err) {
     const message = err instanceof Error ? err.message : "Extraction failed";

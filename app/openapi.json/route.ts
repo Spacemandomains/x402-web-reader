@@ -3,6 +3,7 @@ import {
   DEAL_VERDICT_DESCRIPTION,
   READ_DESCRIPTION,
   READ_LITE_DESCRIPTION,
+  RESEARCH_BUNDLE_DESCRIPTION,
   RESEARCH_DESCRIPTION,
 } from "@/lib/services-catalog";
 
@@ -14,10 +15,11 @@ function usd(priceEnv: string | undefined, fallback: string): string {
   return (priceEnv ?? fallback).replace(/^\$/, "");
 }
 
-const readPrice = usd(process.env.PRICE, "$0.002");
-const readLitePrice = usd(process.env.READ_LITE_PRICE, "$0.002");
+const readPrice = usd(process.env.PRICE, "$0.005");
+const readLitePrice = usd(process.env.READ_LITE_PRICE, "$0.005");
 const dealVerdictPrice = usd(process.env.DEAL_VERDICT_PRICE, "$0.01");
 const researchPrice = usd(process.env.RESEARCH_PRICE, "$0.50");
+const researchBundlePrice = usd(process.env.RESEARCH_BUNDLE_PRICE, "$0.01");
 
 const paymentInfo = (amount: string) => ({
   protocols: ["x402"],
@@ -64,7 +66,7 @@ export async function GET() {
       title: "WebReader",
       version: "1.0.0",
       description:
-        "Pay-per-call web reading, deal checks, and research for AI agents. POST a URL and get the page back as clean Markdown ($0.002 per read), POST a product and the price you found and get a deal verdict ($0.01), or POST a question and get a finished, sourced research briefing ($0.50). Paid in USDC on Base via the x402 protocol — no API key, no account.",
+        "Bundled heroes for AI agents: Web Read — any URL to clean Markdown ($0.005); Research Bundle — web search + source reads in one call ($0.01). Supporting tools: Deal Verdict ($0.01), Research briefing ($0.50). Free probe at GET /api/probe. 99.5% availability target; failed calls never charged. Paid in USDC on Base via x402 — no API key, no account.",
       contact: { name: "WebReader", url: `${ORIGIN}/` },
     },
     servers: [{ url: ORIGIN }],
@@ -101,7 +103,7 @@ export async function GET() {
       "/api/read-lite": {
         post: {
           operationId: "readPageLite",
-          summary: "Scrape a web page to Markdown (lite, low-cost tier)",
+          summary: "Web Read hero: scrape a web page to Markdown",
           description: READ_LITE_DESCRIPTION,
           security: [{ x402: [] }],
           "x-payment-info": paymentInfo(readLitePrice),
@@ -125,6 +127,44 @@ export async function GET() {
                 "The page could not be read. Failed calls are never charged.",
             },
           },
+        },
+      },
+      "/api/research-bundle": {
+        post: {
+          operationId: "researchBundle",
+          summary: "Research Bundle hero: search + read sources in one call",
+          description: RESEARCH_BUNDLE_DESCRIPTION,
+          security: [{ x402: [] }],
+          "x-payment-info": paymentInfo(researchBundlePrice),
+          requestBody: {
+            required: true,
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    query: { type: "string", description: "Topic or question to gather current sources on." },
+                    max_sources: { type: "integer", description: "Top sources to search and read (default 5, max 8)." },
+                  },
+                  required: ["query"],
+                },
+                example: { query: "x402 agent payments adoption 2026", max_sources: 5 },
+              },
+            },
+          },
+          responses: {
+            "200": { description: "query, generatedAt, and sources[] with title, url, snippet, markdownExcerpt." },
+            "402": paymentRequiredResponse,
+            "502": { description: "Search or all source reads failed. Failed calls are never charged." },
+          },
+        },
+      },
+      "/api/probe": {
+        get: {
+          operationId: "probe",
+          summary: "Free health probe (unpaid)",
+          description: "Returns status, hero endpoints with prices, 99.5% availability target, and noChargeOnFailure. No payment required.",
+          responses: { "200": { description: "Service status and hero list." } },
         },
       },
       "/api/deal-verdict": {

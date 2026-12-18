@@ -2,8 +2,9 @@
 
 [![WebReader on x402-list](https://x402-list.com/badge/webreader.svg)](https://x402-list.com/services/webreader?utm_source=badge&utm_medium=referral&utm_campaign=embed) [![WebReader uptime on x402-list](https://x402-list.com/badge/webreader.svg?data=uptime)](https://x402-list.com/services/webreader?utm_source=badge&utm_medium=referral&utm_campaign=embed)
 
-Send any URL, get the page's main content back as clean, AI-readable
-Markdown. Agents pay **$0.002 per read** in USDC on Base via the
+Two bundled heroes for AI agents: **Web Read** (any URL → clean Markdown,
+$0.005/call) and **Research Bundle** (web search + source reads in one
+call, $0.01/call). Agents pay in USDC on Base via the
 [x402 protocol](https://x402.org) — no API key, no account, no subscription.
 
 Built for listing on [Agentic Market](https://agentic.market) and the
@@ -19,18 +20,34 @@ Coinbase x402 Bazaar.
 - Extraction uses Mozilla Readability (the tech behind Firefox Reader View)
   and converts the article to Markdown.
 
-## Lite endpoint
+## Heroes
 
-- `POST /api/read-lite` with `{ "url": "https://…" }` — **$0.002 per call**.
-- The high-volume loop tier of `/api/read`: same extraction pipeline
-  (Readability + Turndown, Firecrawl fallback when configured), URL in and
-  clean Markdown out — nothing else. No search, no synthesis.
-- Same payment rules: 402 unpaid, settles only on success, failures return
-  502 and are never charged.
+### Web Read — $0.005/call
 
-## Research endpoint
+- `POST /api/read-lite` (also `POST /api/read`) with `{ "url": "https://…" }`.
+- Scrape any URL to clean Markdown (Readability + Turndown, Firecrawl
+  fallback when configured); returns `data.markdown` + metadata.
+- Use when your agent needs a page's real content. Not for search.
 
-- `POST /api/research` with `{ "question": "…" }` — **$0.50 per call**.
+### Research Bundle — $0.01/call
+
+- `POST /api/research-bundle` with `{ "query": "…", "max_sources": 5 }`
+  (default 5, max 8).
+- One call: Tavily basic web search + each top source read through the
+  Web Read pipeline. Returns `query`, `generatedAt`, and `sources[]`
+  (title, url, snippet, Markdown excerpt). No LLM synthesis.
+- Per-source failures degrade that source; total failure returns 502.
+
+Free probe: `GET /api/probe` (unpaid) returns status, heroes with prices,
+99.5% availability target, and `noChargeOnFailure: true`. Failed paid
+calls return 502 before settlement and are never charged.
+
+## Supporting tools
+
+### Research — $0.50/call
+
+- `POST /api/research` with `{ "question": "…" }`.
+- Deal Verdict: `POST /api/deal-verdict` — **$0.01 per call**.
 - Tavily runs an advanced web search and extracts the top sources; an LLM
   (OpenAI or Anthropic key, when configured) synthesizes a briefing in
   Markdown with inline citations and a source list. Without an LLM key it
@@ -56,8 +73,9 @@ curl -X POST http://localhost:3000/api/read \
 | `PAY_TO_ADDRESS`  | Coinbase Wallet address (Base) that receives payments. Unset = free mode. |
 | `X402_NETWORK`    | `eip155:84532` Base Sepolia testnet (default) · `eip155:8453` Base mainnet |
 | `FACILITATOR_URL` | Facilitator that verifies/settles payments (default: public testnet facilitator) |
-| `PRICE`           | Price per read (default `$0.002`)                              |
-| `READ_LITE_PRICE` | Price per lite read (default `$0.002`)                        |
+| `PRICE`           | Price per read (default `$0.005`)                              |
+| `READ_LITE_PRICE` | Web Read hero price (default `$0.005`)                        |
+| `RESEARCH_BUNDLE_PRICE` | Research Bundle hero price (default `$0.01`)            |
 | `RESEARCH_PRICE`  | Price per research call (default `$0.50`)                     |
 | `TAVILY_API_KEY`  | Tavily key — required for `/api/research` (search + extraction) |
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | Optional LLM key for briefing synthesis (first set wins) |

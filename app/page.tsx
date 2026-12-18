@@ -1,7 +1,17 @@
-const PRICE = process.env.PRICE ?? "$0.002";
-const READ_LITE_PRICE = process.env.READ_LITE_PRICE ?? "$0.002";
+const READ_LITE_PRICE = process.env.READ_LITE_PRICE ?? "$0.005";
+const RESEARCH_BUNDLE_PRICE = process.env.RESEARCH_BUNDLE_PRICE ?? "$0.01";
+const PRICE = process.env.PRICE ?? "$0.005";
 const DEAL_VERDICT_PRICE = process.env.DEAL_VERDICT_PRICE ?? "$0.01";
 const RESEARCH_PRICE = process.env.RESEARCH_PRICE ?? "$0.50";
+
+const codeBlock = {
+  background: "#eef2f7",
+  border: "1px solid #d7dee8",
+  borderRadius: 8,
+  padding: 16,
+  overflowX: "auto" as const,
+  color: "#14202e",
+};
 
 export default function Home() {
   return (
@@ -14,8 +24,9 @@ export default function Home() {
       }}
     >
       <h1 style={{ fontSize: 40, margin: "0 0 8px" }}>WebReader</h1>
-      <p style={{ fontSize: 20, color: "#9aa4b2", margin: "0 0 32px" }}>
-        Any web page in. Clean, AI-readable Markdown out.
+      <p style={{ fontSize: 20, color: "#52606d", margin: "0 0 32px" }}>
+        Two bundled heroes for AI agents: read any page, or search + read
+        sources in one call.
       </p>
 
       <p style={{ margin: "0 0 32px", display: "flex", gap: 8 }}>
@@ -38,144 +49,83 @@ export default function Home() {
       </p>
 
       <p>
-        WebReader is a pay-per-call service for AI agents. Agents can&apos;t
-        read most web pages — they&apos;re buried in ads, popups, and layout
-        markup. WebReader fetches the page, extracts the main content, and
-        returns tidy Markdown an agent can actually use.
-      </p>
-
-      <h2 style={{ marginTop: 40 }}>Endpoint</h2>
-      <pre
-        style={{
-          background: "#12161f",
-          border: "1px solid #232a38",
-          borderRadius: 8,
-          padding: 16,
-          overflowX: "auto",
-        }}
-      >
-        {`POST /api/read
-Content-Type: application/json
-
-{ "url": "https://example.com/some-article" }`}
-      </pre>
-
-      <h2 style={{ marginTop: 40 }}>Response</h2>
-      <pre
-        style={{
-          background: "#12161f",
-          border: "1px solid #232a38",
-          borderRadius: 8,
-          padding: 16,
-          overflowX: "auto",
-        }}
-      >
-        {`{
-  "url": "https://example.com/some-article",
-  "title": "The Article Title",
-  "excerpt": "A short summary of the page…",
-  "markdown": "# The Article Title\\n\\nThe full article text…",
-  "wordCount": 842
-}`}
-      </pre>
-
-      <h2 style={{ marginTop: 40 }}>Lite endpoint — for high-volume loops</h2>
-      <p>
-        Same page in, same clean Markdown out, at a loop-friendly price.
-        Built for agents that read pages continuously — no research
-        synthesis, just the extraction.
-      </p>
-      <pre
-        style={{
-          background: "#12161f",
-          border: "1px solid #232a38",
-          borderRadius: 8,
-          padding: 16,
-          overflowX: "auto",
-        }}
-      >
-        {`POST /api/read-lite
-Content-Type: application/json
-
-{ "url": "https://example.com/some-article" }`}
-      </pre>
-      <p>
-        The response is identical in shape to <code>/api/read</code> —
-        <code>url</code>, <code>title</code>, <code>excerpt</code>,{" "}
-        <code>markdown</code>, and <code>wordCount</code>. Failed reads are
-        never charged.
-      </p>
-
-      <h2 style={{ marginTop: 40 }}>Deal Verdict — for shopping agents</h2>
-      <p>
-        Found a price? Check it before you buy. Send a product and the
-        price you found, and Deal Verdict searches current prices across
-        the web and returns a verdict — <code>real_deal</code>,{" "}
-        <code>fake_discount</code>, <code>overpriced</code>, or{" "}
-        <code>fair</code> — with the lowest price found and every source
-        cited. Prices are extracted from live sources, never invented;
-        when there isn&apos;t enough price data to judge, the call fails
-        and is never charged.
-      </p>
-      <pre
-        style={{
-          background: "#12161f",
-          border: "1px solid #232a38",
-          borderRadius: 8,
-          padding: 16,
-          overflowX: "auto",
-        }}
-      >
-        {`POST /api/deal-verdict
-Content-Type: application/json
-
-{ "product": "Apple AirPods Pro 2", "price": 189 }`}
-      </pre>
-
-      <h2 style={{ marginTop: 40 }}>Research endpoint</h2>
-      <p>
-        Don&apos;t fetch pages one by one — ask the question and get the
-        finished answer. The research endpoint searches the web, reads the
-        top sources, and returns a briefing in Markdown with citations.
-      </p>
-      <pre
-        style={{
-          background: "#12161f",
-          border: "1px solid #232a38",
-          borderRadius: 8,
-          padding: 16,
-          overflowX: "auto",
-        }}
-      >
-        {`POST /api/research
-Content-Type: application/json
-
-{ "question": "What are the current US federal EV tax credit rules?" }`}
-      </pre>
-      <p>
-        The response carries the <code>briefing</code> (Markdown, with inline
-        citations and a source list), the <code>sources</code> used, and a{" "}
-        <code>wordCount</code>. Failed research runs are never charged.
-      </p>
-
-      <h2 style={{ marginTop: 40 }}>Pricing</h2>
-      <p>
-        <strong>{PRICE} per read</strong>,{" "}
-        <strong>{READ_LITE_PRICE} per lite read</strong>,{" "}
-        <strong>{DEAL_VERDICT_PRICE} per deal check</strong>, and{" "}
-        <strong>{RESEARCH_PRICE} per research call</strong>, paid in USDC on
-        Base via the{" "}
+        Pay per call in USDC on Base via the{" "}
         <a
           href="https://x402.org"
-          style={{ color: "#6ea8fe" }}
+          style={{ color: "#0b5cad" }}
           target="_blank"
           rel="noreferrer"
         >
           x402 protocol
         </a>
-        . No API key, no account, no subscription. Call without payment and
-        you&apos;ll get an HTTP 402 with payment instructions; pay, retry, and
-        the page is yours. Failed reads are never charged.
+        . No API key, no account, no subscription. 99.5% availability
+        target; failed calls return 502 and are never charged. Free health
+        probe: <code>GET /api/probe</code>.
+      </p>
+
+      <h2 style={{ marginTop: 40 }}>
+        Hero 1 — Web Read ({READ_LITE_PRICE}/call)
+      </h2>
+      <p>
+        Any URL in, clean AI-readable Markdown out — ads, popups, and layout
+        markup stripped. Use it when your agent needs a page&apos;s real
+        content before answering, citing, or monitoring it.
+      </p>
+      <pre style={codeBlock}>
+        {`POST /api/read-lite
+Content-Type: application/json
+
+{ "url": "https://example.com/some-article", "format": "markdown", "max_chars": 500 }`}
+      </pre>
+      <p>
+        Returns <code>data.markdown</code> + metadata (title, excerpt,
+        byline, siteName, publishedTime, wordCount, truncated).
+        Firecrawl-compatible <code>formats:["markdown"]</code> works too.
+        The same extraction is also at <code>POST /api/read</code> (
+        {PRICE}/call).
+      </p>
+
+      <h2 style={{ marginTop: 40 }}>
+        Hero 2 — Research Bundle ({RESEARCH_BUNDLE_PRICE}/call)
+      </h2>
+      <p>
+        Web search + source reading in one call. Send a topic; get the top
+        sources back with snippets and Markdown excerpts — current evidence
+        without wiring a search API and a scraper separately. No synthesis:
+        your agent does the thinking.
+      </p>
+      <pre style={codeBlock}>
+        {`POST /api/research-bundle
+Content-Type: application/json
+
+{ "query": "x402 agent payments adoption 2026", "max_sources": 5 }`}
+      </pre>
+      <p>
+        Returns <code>query</code>, <code>generatedAt</code>, and{" "}
+        <code>sources[]</code> with title, url, snippet, and a Markdown
+        excerpt per source (default 5 sources, max 8).
+      </p>
+
+      <h2 style={{ marginTop: 40 }}>Supporting tools</h2>
+      <p>
+        <strong>Deal Verdict</strong> ({DEAL_VERDICT_PRICE}/call) —{" "}
+        <code>POST /api/deal-verdict</code> with a product and the price you
+        found; returns a verdict (real_deal, fake_discount, overpriced,
+        fair) with the lowest price found and every source cited. Not
+        enough price data = failed call, never charged.
+      </p>
+      <p>
+        <strong>Research</strong> ({RESEARCH_PRICE}/call) —{" "}
+        <code>POST /api/research</code> with a question; returns a finished,
+        sourced briefing in Markdown with inline citations. Use it when you
+        want the answer written, not just the sources.
+      </p>
+
+      <h2 style={{ marginTop: 40 }}>How payment works</h2>
+      <p>
+        Call without payment and you&apos;ll get an HTTP 402 with payment
+        instructions; pay in USDC on Base, retry, and the result is yours.
+        Payment settles only on success — failures are never charged.
       </p>
     </main>
   );

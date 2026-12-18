@@ -14,10 +14,10 @@ import { parseReadOptions, shapeReadResponse } from "@/lib/read-response";
 import { READ_LITE_DESCRIPTION } from "@/lib/services-catalog";
 
 // ---------------------------------------------------------------------------
-// WebReader Lite — the high-volume loop tier of /api/read.
+// Web Read hero (read-lite route) — scrape any URL to clean Markdown.
 // Configuration mirrors app/api/read/route.ts (same wallet, network, and
 // facilitator selection), with its own price:
-//   READ_LITE_PRICE  Price per lite read (default "$0.002")
+//   READ_LITE_PRICE  Price per lite read (default "$0.005")
 // Same extraction pipeline as /api/read (Readability + Turndown, Firecrawl
 // fallback when configured) — URL in, clean Markdown out, nothing else:
 // no search, no synthesis, no extra providers.
@@ -26,7 +26,7 @@ const payTo = process.env.PAY_TO_ADDRESS as `0x${string}` | undefined;
 const network = (process.env.X402_NETWORK ?? "eip155:84532") as Network;
 const facilitatorUrl =
   process.env.FACILITATOR_URL ?? "https://x402.org/facilitator";
-const price = process.env.READ_LITE_PRICE ?? "$0.002";
+const price = process.env.READ_LITE_PRICE ?? "$0.005";
 
 const useCdp = Boolean(
   process.env.CDP_API_KEY_ID && process.env.CDP_API_KEY_SECRET,
@@ -63,7 +63,7 @@ async function handler(request: NextRequest): Promise<NextResponse> {
 
   try {
     const page = await extractPage(url);
-    await logPayment(request, "webreader/read-lite", 0.002);
+    await logPayment(request, "webreader/read-lite", 0.005);
     return NextResponse.json(shapeReadResponse(page, options));
   } catch (err) {
     const message = err instanceof Error ? err.message : "Extraction failed";
@@ -84,7 +84,7 @@ const routes = {
       network,
     },
     description: READ_LITE_DESCRIPTION,
-    serviceName: "URL to Markdown",
+    serviceName: "Web Read — URL to Markdown",
     tags: ["url to markdown", "scrape url to markdown", "web scraping", "webpage to markdown", "html to markdown", "fetch url"],
     mimeType: "application/json",
     extensions: declareDiscoveryExtension({

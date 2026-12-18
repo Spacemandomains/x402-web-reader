@@ -38,8 +38,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           margin: 0,
           fontFamily:
             "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-          background: "#0b0e14",
-          color: "#e6e9ef",
+          background: "#f7f8fa",
+          color: "#14202e",
         }}
       >
         {children}

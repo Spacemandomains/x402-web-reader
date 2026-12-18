@@ -11,6 +11,7 @@ export async function GET() {
       `${ORIGIN}/api/read`,
       `${ORIGIN}/api/read-lite`,
       `${ORIGIN}/api/deal-verdict`,
+      `${ORIGIN}/api/research-bundle`,
       `${ORIGIN}/api/research`,
     ],
   });

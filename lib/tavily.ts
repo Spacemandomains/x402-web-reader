@@ -36,7 +36,12 @@ export function tavilyConfigured(): boolean {
  */
 export async function searchWithTavily(
   query: string,
-  opts: { wantAnswer?: boolean } = {},
+  opts: {
+    wantAnswer?: boolean;
+    /** "basic" = 1 Tavily credit (bundle guardrail); default "advanced". */
+    depth?: "basic" | "advanced";
+    maxResults?: number;
+  } = {},
 ): Promise<TavilySearch> {
   const apiKey = process.env.TAVILY_API_KEY;
   if (!apiKey) {
@@ -56,8 +61,8 @@ export async function searchWithTavily(
       body: JSON.stringify({
         query,
         topic: "general",
-        search_depth: "advanced",
-        max_results: 8,
+        search_depth: opts.depth ?? "advanced",
+        max_results: opts.maxResults ?? 8,
         include_raw_content: "markdown",
         include_answer: opts.wantAnswer ? "advanced" : false,
       }),
